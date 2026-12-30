@@ -18,7 +18,10 @@ services:
   # (TikTok sur le web n'affiche pas les groupes) et envoie les TikToks au serveur.
   # Session : data/tiktok-state.json (créée par inbox/login.mjs sur un PC).
   # Réglage dans .env : INGEST_TOKEN (le même que pour « strats »).
+  # Arrêté le 2026-12-30 : TikTok sur le web n'affiche aucune conversation pour ce compte.
+  # Ne démarre plus avec le reste ; pour le relancer : docker compose --profile inbox up -d inbox
   inbox:
+    profiles: [inbox]
     build: ./inbox
     container_name: olycity-strats-inbox
     restart: unless-stopped
